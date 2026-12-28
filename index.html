@@ -49,16 +49,19 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700}
 .cell .n{font-size:12px;color:var(--mute)}
 .cell h3{font-size:19px;letter-spacing:-.02em;margin:14px 0 10px}
 .cell p{color:var(--mute);font-size:15px}
-.review{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:34px;text-decoration:none;transition:background .2s}.review:hover{background:var(--hover)}.review .n{font-size:12px;color:var(--mute)}.review h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;margin:10px 0}.review p{color:var(--mute);font-size:15px;max-width:760px}.review .take{margin-top:12px}.review .take strong{color:var(--fg)}.read{font-size:14px;font-weight:500;white-space:nowrap;border:1px solid var(--fg);border-radius:8px;padding:10px 16px}.builds{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.build{display:grid;grid-template-columns:1fr auto;gap:16px;padding:32px;border-right:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
-.build:last-child{border-right:0}.build:hover{background:var(--hover)}.build .n{grid-column:1/-1}
-.build .n{font-size:12px;color:var(--mute);padding-top:6px}
-.build h3{font-size:22px;letter-spacing:-.02em}
+.review{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:34px;text-decoration:none;transition:background .2s}.review:hover{background:var(--hover)}.review .n{font-size:12px;color:var(--mute)}.review h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;margin:10px 0}.review p{color:var(--mute);font-size:15px;max-width:760px}.review .take{margin-top:12px}.review .take strong{color:var(--fg)}.read{font-size:14px;font-weight:500;white-space:nowrap;border:1px solid var(--fg);border-radius:8px;padding:10px 16px}.builds{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.build{display:flex;flex-direction:column;gap:0;padding:30px;border-right:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.build:last-child{border-right:0}.build:hover{background:var(--hover)}.build .n{font-size:12px;color:var(--mute);padding-top:6px}
+.build h3{font-size:22px;letter-spacing:-.02em;margin-top:12px}
+.build .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.build .links a{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.build .links a:hover{border-color:var(--fg)}
+.build .links a.main{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
 .build p{color:var(--mute);font-size:15px;margin-top:6px;max-width:680px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
 .arrow{font-size:20px;color:var(--mute);padding-top:2px}
-.build:hover .arrow{color:var(--fg)}
+
 .stack{display:flex;flex-wrap:wrap;gap:10px}
 .stack span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;font-size:14px;transition:background .2s,color .2s}
 .stack span:hover{background:var(--inv-bg);color:var(--inv-fg)}
@@ -115,8 +118,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="builds"><div class="wrap">
 <div class="sh"><h2>Featured builds</h2><span class="idx mono">03 / shipped work</span></div>
 <div class="builds">
-<a class="build" href="https://github.com/ericsondimaunahan/hubspot-ai-lifecycle-agent"><span class="n mono">B-01</span><div><h3>HubSpot AI Lifecycle Agent</h3><p>18-node n8n workflow &amp; 4-page architecture blueprint combining Claude/OpenAI agents, HubSpot Breeze nurture orchestration, and AEO/CMS content automation.</p><div class="chips mono"><span class="chip">n8n</span><span class="chip">HubSpot</span><span class="chip">Claude</span><span class="chip">OpenAI</span><span class="chip">AEO</span></div></div><span class="arrow">↗</span></a>
-<a class="build" href="https://github.com/ericsondimaunahan/v0-traffic-video-analysis"><span class="n mono">B-02</span><div><h3>Traffic Video Analysis</h3><p>Independent TypeScript computer-vision web app for traffic video analytics built with v0.</p><div class="chips mono"><span class="chip">TypeScript</span><span class="chip">Computer vision</span><span class="chip">Video analytics</span></div></div><span class="arrow">↗</span></a>
+<div class="build"><span class="n mono">B-01</span><h3>HubSpot AI Lifecycle Agent</h3><p>18-node n8n workflow &amp; 4-page architecture blueprint combining Claude/OpenAI agents, HubSpot Breeze nurture orchestration, and AEO/CMS content automation.</p><div class="chips mono"><span class="chip">n8n</span><span class="chip">HubSpot</span><span class="chip">Claude</span><span class="chip">OpenAI</span><span class="chip">AEO</span></div><div class="links"><a class="main" href="https://github.com/ericsondimaunahan/hubspot-ai-lifecycle-agent">View on GitHub ↗</a></div></div>
+<div class="build"><span class="n mono">B-02</span><h3>Traffic Video Analysis</h3><p>Independent TypeScript computer-vision web app for traffic video analytics built with v0.</p><div class="chips mono"><span class="chip">TypeScript</span><span class="chip">Computer vision</span><span class="chip">Video analytics</span></div><div class="links"><a class="main" href="https://github.com/ericsondimaunahan/v0-traffic-video-analysis">View on GitHub ↗</a></div></div>
+<div class="build"><span class="n mono">B-03</span><h3>Google Workspace Automation</h3><p>Five copy-and-paste helpers that handle repeat jobs in Google Drive, Sheets, Docs, Slides, and Calendar, explained in plain English for everyday users.</p><div class="chips mono"><span class="chip">Google Apps Script</span><span class="chip">Google Workspace</span><span class="chip">Automation</span></div><div class="links"><a class="main" href="builds/google-workspace-automation.html">Read the plain-English guide →</a><a href="https://github.com/ericsondimaunahan/google-workspace-automation">GitHub ↗</a></div></div>
 </div></div></section>
 
 <section id="stack"><div class="wrap">

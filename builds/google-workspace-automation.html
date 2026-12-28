@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Workspace Automation — Everyday Helpers | Made with AI</title>
+<meta name="description" content="Five simple Google Apps Script helpers for Drive, Sheets, Docs, Slides, and Calendar, explained in plain English for everyday users.">
+<style>
+:root{--bg:#ffffff;--fg:#0a0a0a;--mute:#666666;--line:#e5e5e5;--card:#fafafa;--hover:#f0f0f0;--inv-bg:#0a0a0a;--inv-fg:#ffffff}
+[data-theme=dark]{--bg:#0a0a0a;--fg:#ededed;--mute:#999999;--line:#262626;--card:#111111;--hover:#1a1a1a;--inv-bg:#ededed;--inv-fg:#0a0a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:15px}
+.logo span{color:var(--mute);font-weight:400}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--fg)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+.toggle:hover{background:var(--hover)}
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:22px 0 18px}
+.by{font-size:clamp(18px,2.4vw,24px);font-weight:500;letter-spacing:-.01em}
+.tag{font-size:clamp(17px,2vw,21px);color:var(--mute);max-width:720px;margin-top:22px}
+.prompt{margin-top:34px;display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+.prompt b{color:var(--fg);font-weight:500}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;margin-left:4px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;border:1px solid var(--fg)}
+.btn.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+.btn.primary:hover{opacity:.85}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700}
+.idx{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cell{padding:30px;border-right:1px solid var(--line);background:var(--bg);transition:background .2s}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--hover)}
+.cell .n{font-size:12px;color:var(--mute)}
+.cell h3{font-size:19px;letter-spacing:-.02em;margin:14px 0 10px}
+.cell p{color:var(--mute);font-size:15px}
+.review{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:34px;text-decoration:none;transition:background .2s}.review:hover{background:var(--hover)}.review .n{font-size:12px;color:var(--mute)}.review h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;margin:10px 0}.review p{color:var(--mute);font-size:15px;max-width:760px}.review .take{margin-top:12px}.review .take strong{color:var(--fg)}.read{font-size:14px;font-weight:500;white-space:nowrap;border:1px solid var(--fg);border-radius:8px;padding:10px 16px}.builds{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.build{display:grid;grid-template-columns:1fr auto;gap:16px;padding:32px;border-right:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.build:last-child{border-right:0}.build:hover{background:var(--hover)}.build .n{grid-column:1/-1}
+.build .n{font-size:12px;color:var(--mute);padding-top:6px}
+.build h3{font-size:22px;letter-spacing:-.02em}
+.build p{color:var(--mute);font-size:15px;margin-top:6px;max-width:680px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.arrow{font-size:20px;color:var(--mute);padding-top:2px}
+.build:hover .arrow{color:var(--fg)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;font-size:14px;transition:background .2s,color .2s}
+.stack span:hover{background:var(--inv-bg);color:var(--inv-fg)}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.about p{font-size:18px;color:var(--mute);margin-bottom:16px}
+.about p strong{color:var(--fg);font-weight:600}
+.roles{list-style:none;border-top:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.roles li span:last-child{color:var(--mute);font-size:12px;text-align:right}
+.connect{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.connect a{border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:background .2s}
+.connect a:hover{background:var(--hover)}
+.connect small{display:block;color:var(--mute);font-size:12px;margin-bottom:8px}
+.connect b{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+footer{padding:36px 0;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.review{grid-template-columns:1fr;padding:24px}.read{justify-self:start}.grid{grid-template-columns:1fr}.cell{border-right:0;border-bottom:1px solid var(--line)}.cell:last-child{border-bottom:0}.about{grid-template-columns:1fr;gap:30px}.connect{grid-template-columns:1fr}.nav ul{display:none}.builds{grid-template-columns:1fr}.build{border-right:0;border-bottom:1px solid var(--line)}.build:last-child{border-bottom:0}.arrow{display:none}.hero{padding:70px 0 60px}section{padding:60px 0}}
+
+.article{max-width:860px}
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--fg)}
+.article h1{font-size:clamp(36px,6vw,64px);margin:18px 0}
+.article h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 18px}
+.article h3{font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);margin-top:18px}
+.article section p{color:var(--mute);margin-bottom:12px}
+.decoder{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.decoder div{padding:22px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.decoder div:nth-child(2n){border-right:0}
+.decoder div:last-child{grid-column:1/-1;border-right:0;border-bottom:0}
+.decoder p{font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{background:var(--card);font-size:13px}
+tbody th{font-weight:600;background:var(--card);white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{border:1px solid var(--line);border-radius:12px;padding:24px}
+.pick .n{font-size:12px;color:var(--mute)}
+.pick h3{margin-top:8px}
+.pick p{font-size:15px}
+.sources{padding-left:20px;color:var(--mute);font-size:14px}
+.sources li{margin-bottom:6px}
+.sources a{text-decoration:underline}
+.swipe{}@media(max-width:820px){.swipe{display:block!important}.decoder,.picks{grid-template-columns:1fr}.decoder div{border-right:0}.decoder div:last-child{grid-column:auto}}
+
+.recipe{border:1px solid var(--line);border-radius:12px;padding:28px 30px;margin-bottom:16px}
+.recipe .n{font-size:12px;color:var(--mute)}
+.recipe h3{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.02em;margin:8px 0 14px}
+.recipe dl{display:grid;grid-template-columns:190px 1fr;gap:10px 20px}
+.recipe dt{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;padding-top:4px}
+.recipe dd{color:var(--mute);font-size:15px}
+.recipe dd strong{color:var(--fg);font-weight:600}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.links a:hover{background:var(--hover);border-color:var(--fg)}
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--mute);padding-top:4px}
+.steps li strong{color:var(--fg);font-weight:600}
+.steps a{text-decoration:underline}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.safe div{border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.safe p{font-size:15px}
+@media(max-width:820px){.recipe{padding:22px 20px}.recipe dl{grid-template-columns:1fr;gap:2px}.recipe dd{margin-bottom:10px}.safe{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="back mono" href="../">← Back to Made with AI</a>
+<button class="toggle mono" id="t" aria-label="Toggle light or dark theme">◐ theme</button>
+</div></header>
+<main class="wrap article">
+<div class="hero">
+<div class="eyebrow mono">Build 03 · December 2026 · Everyday automation</div>
+<h1>Google Workspace Automation</h1>
+<p class="lead">Five small helpers that take care of boring, repeat jobs in Google Drive, Sheets, Docs, Slides, and Calendar. Copy, paste, click Run. No coding needed.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/ericsondimaunahan/google-workspace-automation">View on GitHub →</a><a class="btn ghost" href="#setup">5-minute setup</a></div>
+</div>
+
+<section><h2>The everyday problem</h2>
+<p>Most of us use Google's free office tools every day: a spreadsheet for tasks, folders full of files, a brief we rewrite every month, weekly slides, a busy calendar. Many of those jobs are the same small steps repeated over and over.</p>
+<p>Google has a built-in helper called <strong>Apps Script</strong>. Think of it as a list of instructions that Google follows for you, right inside your files. You don't install anything, and you don't need to pay for an add-on. These five helpers are ready-made lists of instructions. You paste one in and click <strong>Run</strong>.</p></section>
+
+<section><h2>The five helpers</h2>
+<div class="recipe" id="sheets-due-soon">
+<span class="n mono">Helper 01 · Google Sheets</span>
+<h3>Due-soon list</h3>
+<dl>
+<dt>What it saves you from</dt><dd>Scrolling down a long task list every morning, trying to spot what is late and what is coming up.</dd>
+<dt>How it works, in plain English</dt><dd>It reads your task list and writes a fresh tab with only the tasks that are <strong>overdue</strong> or <strong>due in the next 7 days</strong>. Tasks marked done are skipped, and the list is sorted by date. Your original task list is not changed.</dd>
+<dt>Quick setup</dt><dd>Name a tab <code>Tasks</code> with the headings Task, Owner, Due, and Status. Paste the recipe into <strong>Extensions → Apps Script</strong>, then run <code>buildDueSoonList</code>.</dd>
+</dl>
+<div class="links"><a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/sheets-due-soon.gs">Open the Due-soon list recipe on GitHub →</a></div>
+</div>
+<div class="recipe" id="drive-folder-inventory">
+<span class="n mono">Helper 02 · Google Drive</span>
+<h3>Folder inventory</h3>
+<dl>
+<dt>What it saves you from</dt><dd>Opening a crowded folder and clicking file after file just to see what is inside and what changed recently.</dd>
+<dt>How it works, in plain English</dt><dd>It makes a tidy list of the files in one Drive folder: the file name, a clickable link, the type of file, and when it was last updated. It lists up to 500 files in that folder.</dd>
+<dt>Quick setup</dt><dd>Copy the folder's ID from its web address (the part after <code>/folders/</code>), paste it into the recipe in place of <code>PASTE_FOLDER_ID_HERE</code>, then run <code>buildDriveInventory</code>.</dd>
+</dl>
+<div class="links"><a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/drive-folder-inventory.gs">Open the Folder inventory recipe on GitHub →</a></div>
+</div>
+<div class="recipe" id="docs-from-template">
+<span class="n mono">Helper 03 · Google Docs</span>
+<h3>Document from template</h3>
+<dl>
+<dt>What it saves you from</dt><dd>Retyping the same project brief again and again, and sometimes overwriting the original template by mistake.</dd>
+<dt>How it works, in plain English</dt><dd>It makes a <strong>copy</strong> of your brief template and fills in the blanks for the project name, the owner, and the date. The blanks look like <code>{{PROJECT}}</code>. Your template stays exactly as it was.</dd>
+<dt>Quick setup</dt><dd>Make a template with the three blanks, fill in the template ID, folder ID, and your details at the top of the recipe, run <code>previewDocumentTemplate</code> to check, then run <code>createProjectBrief</code>.</dd>
+</dl>
+<div class="links"><a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/docs-from-template.gs">Open the Document from template recipe on GitHub →</a></div>
+</div>
+<div class="recipe" id="slides-from-template">
+<span class="n mono">Helper 04 · Google Slides</span>
+<h3>Slides from template</h3>
+<dl>
+<dt>What it saves you from</dt><dd>Rebuilding the same weekly update slides by hand and fixing the same details every week.</dd>
+<dt>How it works, in plain English</dt><dd>It copies your weekly update deck and fills in the team name, the week, the biggest win, and the next step. Each run creates a new deck, so last week's update is kept.</dd>
+<dt>Quick setup</dt><dd>Make a deck with the blanks <code>{{TEAM}}</code>, <code>{{WEEK_OF}}</code>, <code>{{WIN}}</code>, and <code>{{NEXT_STEP}}</code> in normal text boxes, fill in the settings at the top of the recipe, run <code>previewSlidesTemplate</code>, then <code>createWeeklyDeck</code>.</dd>
+</dl>
+<div class="links"><a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/slides-from-template.gs">Open the Slides from template recipe on GitHub →</a></div>
+</div>
+<div class="recipe" id="calendar-agenda">
+<span class="n mono">Helper 05 · Google Calendar</span>
+<h3>Seven-day agenda</h3>
+<dl>
+<dt>What it saves you from</dt><dd>Clicking through your calendar day by day to prepare for the week ahead or share a simple agenda.</dd>
+<dt>How it works, in plain English</dt><dd>It writes your next seven days of events from your main calendar into a private spreadsheet, in order, with the start, end, and title of each event. It never changes your calendar.</dd>
+<dt>Quick setup</dt><dd>Paste the recipe into the Apps Script editor of a <strong>private</strong> spreadsheet and run <code>buildCalendarAgenda</code>. A new tab appears with your week.</dd>
+</dl>
+<div class="links"><a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/calendar-agenda.gs">Open the Seven-day agenda recipe on GitHub →</a></div>
+</div>
+</section>
+
+<section id="setup"><h2>5-minute setup, without coding</h2>
+<p>Start with the due-soon list. It is the easiest one to try.</p>
+<ol class="steps">
+<li><span><strong>Make a practice spreadsheet.</strong> Go to <a href="https://sheets.new">sheets.new</a> and rename the first tab at the bottom to <code>Tasks</code>.</span></li>
+<li><span><strong>Add a few sample tasks.</strong> Put the headings Task, Owner, Due, and Status in row 1, then add a few rows with real dates and a status such as Open or Done.</span></li>
+<li><span><strong>Open the script editor.</strong> In the spreadsheet menu, click <strong>Extensions → Apps Script</strong>. A code editor opens in a new tab.</span></li>
+<li><span><strong>Paste the recipe.</strong> Open the <a href="https://github.com/ericsondimaunahan/google-workspace-automation/blob/main/recipes/sheets-due-soon.gs">due-soon list recipe</a>, copy everything, paste it into the editor in place of what is there, and click Save.</span></li>
+<li><span><strong>Click Run.</strong> Choose <code>buildDueSoonList</code> in the dropdown at the top and click <strong>Run</strong>.</span></li>
+<li><span><strong>Allow access once.</strong> Google asks permission because the helper needs to read and write your spreadsheet. If you see "Google hasn't verified this app," that is normal for a script you added yourself: click <strong>Advanced</strong>, then continue, and allow. Only do this for scripts you trust.</span></li>
+<li><span><strong>Check the result.</strong> Go back to the spreadsheet. A new tab whose name starts with <strong>Due soon</strong> shows only the overdue and upcoming tasks that are not finished.</span></li>
+</ol>
+<p class="note" style="margin-top:16px">To try another helper, repeat the same steps with its recipe. Use one recipe per script project.</p>
+</section>
+
+<section><h2>Safe to try</h2>
+<div class="safe">
+<div><h3>Your originals stay safe</h3><p>The helpers add new tabs or make new copies. They never delete, move, or share your files, and they never edit your templates or calendar.</p></div>
+<div><h3>Nothing runs by itself</h3><p>A helper only runs when you click Run. You stay in control of when it works.</p></div>
+<div><h3>Practice first</h3><p>Try each helper with sample data before using real work files, and keep sensitive results in a private spreadsheet or folder.</p></div>
+<div><h3>Checked automatically</h3><p>The project includes automatic checks that run every time the code changes, so the helpers keep behaving as described.</p></div>
+</div></section>
+
+<section><h2>Get the helpers</h2>
+<p>All five recipes, sample templates, and the full plain-English guide are free on GitHub.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/ericsondimaunahan/google-workspace-automation">Open the GitHub repository →</a><a class="btn ghost" href="../#builds">See other builds</a></div>
+</section>
+</main>
+<footer><div class="wrap mono"><span>© 2026 Ericson Dimaunahan · Made with AI</span><span>black / white / gray</span></div></footer>
+<script>
+(function(){var r=document.documentElement,k='mwai-theme';try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.theme='dark'}catch(e){}
+document.getElementById('t').onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})();
+</script>
+</body>
+</html>
