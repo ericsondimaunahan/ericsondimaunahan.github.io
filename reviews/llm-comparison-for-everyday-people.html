@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT vs Claude vs Gemini vs Grok — Tech Review | Made with AI</title>
+<meta name="description" content="A plain-English comparison of the big AI assistants for non-tech readers, December 2026.">
+<style>
+:root{--bg:#ffffff;--fg:#0a0a0a;--mute:#666666;--line:#e5e5e5;--card:#fafafa;--hover:#f0f0f0;--inv-bg:#0a0a0a;--inv-fg:#ffffff}
+[data-theme=dark]{--bg:#0a0a0a;--fg:#ededed;--mute:#999999;--line:#262626;--card:#111111;--hover:#1a1a1a;--inv-bg:#ededed;--inv-fg:#0a0a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:15px}
+.logo span{color:var(--mute);font-weight:400}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--fg)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+.toggle:hover{background:var(--hover)}
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:22px 0 18px}
+.by{font-size:clamp(18px,2.4vw,24px);font-weight:500;letter-spacing:-.01em}
+.tag{font-size:clamp(17px,2vw,21px);color:var(--mute);max-width:720px;margin-top:22px}
+.prompt{margin-top:34px;display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+.prompt b{color:var(--fg);font-weight:500}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;margin-left:4px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;border:1px solid var(--fg)}
+.btn.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+.btn.primary:hover{opacity:.85}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700}
+.idx{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cell{padding:30px;border-right:1px solid var(--line);background:var(--bg);transition:background .2s}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--hover)}
+.cell .n{font-size:12px;color:var(--mute)}
+.cell h3{font-size:19px;letter-spacing:-.02em;margin:14px 0 10px}
+.cell p{color:var(--mute);font-size:15px}
+.review{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:34px;text-decoration:none;transition:background .2s}.review:hover{background:var(--hover)}.review .n{font-size:12px;color:var(--mute)}.review h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;margin:10px 0}.review p{color:var(--mute);font-size:15px;max-width:760px}.review .take{margin-top:12px}.review .take strong{color:var(--fg)}.read{font-size:14px;font-weight:500;white-space:nowrap;border:1px solid var(--fg);border-radius:8px;padding:10px 16px}.builds{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.build{display:grid;grid-template-columns:1fr auto;gap:16px;padding:32px;border-right:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.build:last-child{border-right:0}.build:hover{background:var(--hover)}.build .n{grid-column:1/-1}
+.build .n{font-size:12px;color:var(--mute);padding-top:6px}
+.build h3{font-size:22px;letter-spacing:-.02em}
+.build p{color:var(--mute);font-size:15px;margin-top:6px;max-width:680px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.arrow{font-size:20px;color:var(--mute);padding-top:2px}
+.build:hover .arrow{color:var(--fg)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;font-size:14px;transition:background .2s,color .2s}
+.stack span:hover{background:var(--inv-bg);color:var(--inv-fg)}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.about p{font-size:18px;color:var(--mute);margin-bottom:16px}
+.about p strong{color:var(--fg);font-weight:600}
+.roles{list-style:none;border-top:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.roles li span:last-child{color:var(--mute);font-size:12px;text-align:right}
+.connect{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.connect a{border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:background .2s}
+.connect a:hover{background:var(--hover)}
+.connect small{display:block;color:var(--mute);font-size:12px;margin-bottom:8px}
+.connect b{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+footer{padding:36px 0;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.review{grid-template-columns:1fr;padding:24px}.read{justify-self:start}.grid{grid-template-columns:1fr}.cell{border-right:0;border-bottom:1px solid var(--line)}.cell:last-child{border-bottom:0}.about{grid-template-columns:1fr;gap:30px}.connect{grid-template-columns:1fr}.nav ul{display:none}.builds{grid-template-columns:1fr}.build{border-right:0;border-bottom:1px solid var(--line)}.build:last-child{border-bottom:0}.arrow{display:none}.hero{padding:70px 0 60px}section{padding:60px 0}}
+
+.article{max-width:860px}
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--fg)}
+.article h1{font-size:clamp(36px,6vw,64px);margin:18px 0}
+.article h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 18px}
+.article h3{font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);margin-top:18px}
+.article section p{color:var(--mute);margin-bottom:12px}
+.decoder{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.decoder div{padding:22px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.decoder div:nth-child(2n){border-right:0}
+.decoder div:last-child{grid-column:1/-1;border-right:0;border-bottom:0}
+.decoder p{font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{background:var(--card);font-size:13px}
+tbody th{font-weight:600;background:var(--card);white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{border:1px solid var(--line);border-radius:12px;padding:24px}
+.pick .n{font-size:12px;color:var(--mute)}
+.pick h3{margin-top:8px}
+.pick p{font-size:15px}
+.sources{padding-left:20px;color:var(--mute);font-size:14px}
+.sources li{margin-bottom:6px}
+.sources a{text-decoration:underline}
+.swipe{}@media(max-width:820px){.swipe{display:block!important}.decoder,.picks{grid-template-columns:1fr}.decoder div{border-right:0}.decoder div:last-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="back mono" href="../">← Back to Made with AI</a>
+<button class="toggle mono" id="t" aria-label="Toggle light or dark theme">◐ theme</button>
+</div></header>
+<main class="wrap article">
+<div class="hero">
+<div class="eyebrow mono">Tech Review 01 · December 2026 · AI chatbots compared</div>
+<h1>ChatGPT vs Claude vs Gemini vs Grok: which AI is right for you?</h1>
+<p class="lead">A plain-English guide to the four big AI assistants, written for people who don't work in tech. No jargon required.</p>
+</div>
+
+<section><h2>Why the tech words make people tune out</h2>
+<p>If you've tried to compare AI chatbots, you've probably run into words like "tokens," "context window," and "benchmarks." They sound like they were written for engineers, so many people give up and just use whatever app a friend recommended.</p>
+<p>You don't need to be a programmer to choose well. Once those words are translated into everyday ideas, comparing AI tools is a lot like comparing phones or cars: how much can it hold, how fast is it, how smart is it, what can it handle, and what does it cost?</p></section>
+
+<section><h2>What the jargon actually means</h2>
+<div class="decoder">
+<div><h3>Token</h3><p>A small chunk of text the AI reads and writes, roughly three-quarters of a word. Companies price their services by the million tokens, the way a phone plan is priced by data.</p></div>
+<div><h3>Context window</h3><p>How much the AI can "keep in mind" at once — your question plus any documents you give it. Think of it as the size of the desk it's working on.</p></div>
+<div><h3>Speed &amp; waiting time</h3><p>How quickly the AI starts answering and finishes a task. Reasoning models often "think" before they reply, so harder questions can mean a longer wait.</p></div>
+<div><h3>Intelligence score</h3><p>A combined grade from independent tests on hard questions in science, math, coding, and reasoning. Higher is better, but small gaps rarely matter for everyday tasks.</p></div>
+<div><h3>Multimodal</h3><p>Whether the AI can work with more than text — photos, audio, video, and files like PDFs. The more it accepts, the more ways you can ask.</p></div>
+<div><h3>Cost</h3><p>Two prices matter: the monthly subscription for the chat app you use, and the "API" price developers pay to plug the AI into other software or automations.</p></div>
+</div></section>
+
+<section><h2>Side-by-side comparison</h2>
+<p class="note swipe" style="display:none;margin:0 0 10px">Swipe the table sideways to see all four assistants →</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What we compared</th><th>ChatGPT<br><small>GPT-6.3 Astra · OpenAI</small></th><th>Claude<br><small>Claude Opus 5.6 · Anthropic</small></th><th>Gemini<br><small>Gemini 4 Neon · Google</small></th><th>Grok<br><small>Grok 4.7 · xAI</small></th></tr></thead>
+<tbody>
+<tr><th>Free version</th><td>Yes<small>Free ChatGPT</small></td><td>Yes<small>Free Claude (uses Sonnet 5.6)</small></td><td>Yes<small>Free Gemini</small></td><td>Yes<small>Free on X (limited)</small></td></tr>
+<tr><th>Main paid plan</th><td>$20 / month<small>ChatGPT Plus</small></td><td>$20 / month<small>Claude Pro</small></td><td>$19.99 / month<small>Google AI Pro</small></td><td>From $8 / month<small>X Plus; X Premium $30</small></td></tr>
+<tr><th>Developer price<br><small>per 1M tokens, input / output</small></th><td>$8 / $40</td><td>$4 / $20</td><td>$3 / $15</td><td>$2 / $6</td></tr>
+<tr><th>Rough cost to have it read ~1,000 pages</th><td>About $5.30</td><td>About $2.70</td><td>About $2.00</td><td>About $1.30</td></tr>
+<tr><th>Context window</th><td>1.05M tokens<small>≈ 790,000 words</small></td><td>1M tokens<small>≈ 750,000 words</small></td><td>1M tokens<small>≈ 750,000 words</small></td><td>500K tokens<small>≈ 375,000 words</small></td></tr>
+<tr><th>Intelligence score<br><small>Artificial Analysis Index</small></th><td>61</td><td>65<small>Highest of the four</small></td><td>59</td><td>34</td></tr>
+<tr><th>Time per hard test task</th><td>16.0 min<small>Fastest of the four</small></td><td>27.5 min</td><td>22.1 min</td><td>32.4 min</td></tr>
+<tr><th>What it accepts</th><td>Text and images</td><td>Text and images</td><td>Text, images, audio, video, documents</td><td>Text and images</td></tr>
+</tbody></table></div>
+<p class="note">Prices in US dollars, checked December 28, 2026. "1,000 pages" assumes about 500 words per page and about 0.75 words per token, counting input only — a rough guide, not a quote. Time per task is measured on hard benchmark tasks at each model's highest reasoning setting, so everyday chats are much quicker. Paid plans have usage limits that vary.</p>
+</section>
+
+<section><h2>Which one should you pick?</h2>
+<div class="picks">
+<div class="pick"><span class="n mono">01</span><h3>Writing &amp; everyday productivity</h3><p>Any of the four will draft emails, summarize notes, and brainstorm ideas well. Start with the free versions of ChatGPT or Claude and see which writing style you prefer — you don't need to pay to find out.</p></div>
+<div class="pick"><span class="n mono">02</span><h3>Reading long PDFs &amp; documents</h3><p>ChatGPT, Claude, and Gemini can each hold about a million tokens at once — roughly 750,000 words — so all three can take in very long reports. Gemini also accepts audio, video, and office documents directly.</p></div>
+<div class="pick"><span class="n mono">03</span><h3>Research &amp; careful answers</h3><p>Claude Opus 5.6 has the highest intelligence score of the four (65), with GPT-6.3 Astra (61) and Gemini 4 Neon (59) close behind. For important answers, always ask for sources and double-check them yourself.</p></div>
+<div class="pick"><span class="n mono">04</span><h3>Building automations &amp; workflows</h3><p>Here the developer price matters. Grok 4.7 is the cheapest per token ($2 / $6 per million), followed by Gemini 4 Neon ($3 / $15). Many automations use smaller, cheaper models for simple steps, so test before you commit.</p></div>
+</div>
+<p class="note" style="margin-top:20px"><strong>Bottom line:</strong> Technology is for everyone. Pick the assistant that fits your task and budget, try the free version first, and don't worry about leaderboard points for everyday use.</p>
+</section>
+
+<section><h2>Sources &amp; date</h2>
+<p>All figures were checked on December 28, 2026. AI models and prices change often, so check the provider's own page before you buy.</p>
+<ul class="sources">
+<li><a href="https://platform.openai.com/docs/models">OpenAI — Models (GPT-6.3 Astra pricing and context window)</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Anthropic — Claude models overview (pricing, context window, inputs)</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/models">Google — Gemini API models (context window and modalities)</a></li>
+<li><a href="https://docs.x.ai/docs/models">xAI — Grok models &amp; pricing (Grok 4.7)</a></li>
+<li><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis — model leaderboard (Intelligence Index, time per task)</a></li>
+<li><a href="https://www.aipricing.guru/">AI Pricing Guru — subscription plans, checked December 28, 2026</a></li>
+<li><a href="https://www.vantasoft.com/resources/llm-prices">Vantasoft — LLM API price dataset, checked December 28, 2026</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap mono"><span>© 2026 Ericson Dimaunahan · Made with AI</span><span>black / white / gray</span></div></footer>
+<script>
+(function(){var r=document.documentElement,k='mwai-theme';try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.theme='dark'}catch(e){}
+document.getElementById('t').onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})();
+</script>
+</body>
+</html>
