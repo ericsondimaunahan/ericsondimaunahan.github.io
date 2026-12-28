@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made with AI — Ericson Dimaunahan</title>
+<meta name="description" content="Made with AI by Ericson Dimaunahan — tech reviews, AI workflows, and automation systems.">
+<style>
+:root{--bg:#ffffff;--fg:#0a0a0a;--mute:#666666;--line:#e5e5e5;--card:#fafafa;--hover:#f0f0f0;--inv-bg:#0a0a0a;--inv-fg:#ffffff}
+[data-theme=dark]{--bg:#0a0a0a;--fg:#ededed;--mute:#999999;--line:#262626;--card:#111111;--hover:#1a1a1a;--inv-bg:#ededed;--inv-fg:#0a0a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:15px}
+.logo span{color:var(--mute);font-weight:400}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--fg)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+.toggle:hover{background:var(--hover)}
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:22px 0 18px}
+.by{font-size:clamp(18px,2.4vw,24px);font-weight:500;letter-spacing:-.01em}
+.tag{font-size:clamp(17px,2vw,21px);color:var(--mute);max-width:720px;margin-top:22px}
+.prompt{margin-top:34px;display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+.prompt b{color:var(--fg);font-weight:500}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;margin-left:4px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;border:1px solid var(--fg)}
+.btn.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+.btn.primary:hover{opacity:.85}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:700}
+.idx{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cell{padding:30px;border-right:1px solid var(--line);background:var(--bg);transition:background .2s}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--hover)}
+.cell .n{font-size:12px;color:var(--mute)}
+.cell h3{font-size:19px;letter-spacing:-.02em;margin:14px 0 10px}
+.cell p{color:var(--mute);font-size:15px}
+.builds{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.build{display:grid;grid-template-columns:60px 1fr auto;gap:24px;padding:30px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.build:hover{background:var(--hover);padding-left:14px}
+.build .n{font-size:12px;color:var(--mute);padding-top:6px}
+.build h3{font-size:22px;letter-spacing:-.02em}
+.build p{color:var(--mute);font-size:15px;margin-top:6px;max-width:680px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.arrow{font-size:20px;color:var(--mute);padding-top:2px}
+.build:hover .arrow{color:var(--fg)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;font-size:14px;transition:background .2s,color .2s}
+.stack span:hover{background:var(--inv-bg);color:var(--inv-fg)}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.about p{font-size:18px;color:var(--mute);margin-bottom:16px}
+.about p strong{color:var(--fg);font-weight:600}
+.roles{list-style:none;border-top:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.roles li span:last-child{color:var(--mute);font-size:12px;text-align:right}
+.connect{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.connect a{border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:background .2s}
+.connect a:hover{background:var(--hover)}
+.connect small{display:block;color:var(--mute);font-size:12px;margin-bottom:8px}
+.connect b{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+footer{padding:36px 0;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.cell{border-right:0;border-bottom:1px solid var(--line)}.cell:last-child{border-bottom:0}.about{grid-template-columns:1fr;gap:30px}.connect{grid-template-columns:1fr}.nav ul{display:none}.build{grid-template-columns:1fr;gap:6px}.arrow{display:none}.hero{padding:70px 0 60px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#">Made with AI <span>/ Ericson Dimaunahan</span></a>
+<ul><li><a href="#focus">Focus</a></li><li><a href="#builds">Builds</a></li><li><a href="#stack">Stack</a></li><li><a href="#about">About</a></li><li><a href="#connect">Connect</a></li></ul>
+<button class="toggle mono" id="t" aria-label="Toggle light or dark theme">◐ theme</button>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="eyebrow mono">// tech reviews · ai workflows · automation</div>
+<h1>Made with AI</h1>
+<div class="by">by Ericson Dimaunahan</div>
+<p class="tag">Dissecting emerging tech, engineering AI workflows, and shipping automation that scales — from first prompt to production pipeline.</p>
+<div class="prompt mono">$ <b>build</b> --input=idea --agents=claude,openai --orchestrator=n8n --ship=prod<span class="cursor"></span></div>
+<div class="cta"><a class="btn primary" href="#builds">View builds →</a><a class="btn ghost" href="https://github.com/ericsondimaunahan">GitHub</a></div>
+</div></div>
+
+<section id="focus"><div class="wrap">
+<div class="sh"><h2>Focus areas</h2><span class="idx mono">01 / what I work on</span></div>
+<div class="grid">
+<div class="cell"><span class="n mono">01</span><h3>Tech Reviews &amp; Stack Teardowns</h3><p>Hands-on evaluations of AI models, agent frameworks, and automation platforms for real-world reliability, cost, and production fit.</p></div>
+<div class="cell"><span class="n mono">02</span><h3>AI Workflows &amp; Agent Systems</h3><p>Designing multi-step orchestration with Claude, OpenAI, n8n, MCP tools, and structured prompt/evaluation pipelines.</p></div>
+<div class="cell"><span class="n mono">03</span><h3>Applied Automation &amp; Systems</h3><p>Production CRM lifecycle workflows, Microsoft 365 &amp; Power Automate systems, and AI tools built for education and operations.</p></div>
+</div></div></section>
+
+<section id="builds"><div class="wrap">
+<div class="sh"><h2>Featured builds</h2><span class="idx mono">02 / shipped work</span></div>
+<div class="builds">
+<a class="build" href="https://github.com/ericsondimaunahan/hubspot-ai-lifecycle-agent"><span class="n mono">B-01</span><div><h3>HubSpot AI Lifecycle Agent</h3><p>18-node n8n workflow &amp; 4-page architecture blueprint combining Claude/OpenAI agents, HubSpot Breeze nurture orchestration, and AEO/CMS content automation.</p><div class="chips mono"><span class="chip">n8n</span><span class="chip">HubSpot</span><span class="chip">Claude</span><span class="chip">OpenAI</span><span class="chip">AEO</span></div></div><span class="arrow">↗</span></a>
+<a class="build" href="https://pearl-trail-rocket-ember.grok.me"><span class="n mono">B-02</span><div><h3>Digital Futures AI Hub</h3><p>Suite of 7 AI web apps: Lab Desk, Syllabus Desk, VivaVoice, Outlook List Mailer, lockin, Evaluation Book, and PBL Mentor.</p><div class="chips mono"><span class="chip">7 apps</span><span class="chip">EdTech</span><span class="chip">AI tools</span></div></div><span class="arrow">↗</span></a>
+<a class="build" href="https://github.com/ericsondimaunahan/v0-traffic-video-analysis"><span class="n mono">B-03</span><div><h3>Traffic Video Analysis</h3><p>TypeScript interface aligned with Intelligent Transportation Systems (ITS) computer-vision traffic video analytics research.</p><div class="chips mono"><span class="chip">TypeScript</span><span class="chip">Computer vision</span><span class="chip">ITS</span></div></div><span class="arrow">↗</span></a>
+</div></div></section>
+
+<section id="stack"><div class="wrap">
+<div class="sh"><h2>Tech stack &amp; tooling</h2><span class="idx mono">03 / daily drivers</span></div>
+<div class="stack mono"><span>Claude</span><span>OpenAI API</span><span>n8n</span><span>HubSpot Breeze</span><span>Relevance AI</span><span>Microsoft 365</span><span>Power Automate</span><span>Power BI</span><span>Python</span><span>TypeScript</span><span>MCP</span><span>Gamma</span><span>Genspark</span></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<div class="sh"><h2>About</h2><span class="idx mono">04 / whoami</span></div>
+<div class="about">
+<div><p><strong>Ericson Dimaunahan</strong> is an AI &amp; Automation Systems Architect who turns emerging tech into working systems.</p></div>
+<div><p>He champions educational technology and inclusive, accessible learning, and builds AI workflows and automation for education and operations. He is also a PhD researcher in Intelligent Transportation Systems (ITS) video analytics.</p>
+<ul class="roles"><li><span>EDUtech Asia</span><span class="mono">Advisory Board</span></li><li><span>Cisco Networking Academy</span><span class="mono">Advisory Board</span></li><li><span>Coursera Customer Advisory Board</span><span class="mono">Member</span></li></ul></div>
+</div></div></section>
+
+<section id="connect"><div class="wrap">
+<div class="sh"><h2>Connect</h2><span class="idx mono">05 / ping me</span></div>
+<div class="connect">
+<a href="https://github.com/ericsondimaunahan"><small class="mono">GitHub</small><b>@ericsondimaunahan</b></a>
+<a href="https://www.linkedin.com/in/ericson-dimaunahan-0ab22b159"><small class="mono">LinkedIn</small><b>Ericson Dimaunahan</b></a>
+<a href="mailto:ericsondimaunahan@gmail.com"><small class="mono">Email</small><b>ericsondimaunahan@gmail.com</b></a>
+</div></div></section>
+</main>
+<footer><div class="wrap mono"><span>© 2026 Ericson Dimaunahan · Made with AI</span><span>black / white / gray</span></div></footer>
+<script>
+(function(){var r=document.documentElement,k='mwai-theme';try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.theme='dark'}catch(e){}
+document.getElementById('t').onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})();
+</script>
+</body>
+</html>
